@@ -16,10 +16,13 @@ Uni-Finder Kosovo helps high school graduates and Bachelor students compare accr
 .
 ├── index.html     # The complete website
 ├── README.md      # This file
-└── images/        # Campus photos referenced by index.html
+├── images/        # Campus photos referenced by index.html
     ├── university-of-prishtina.jpg
     ├── ubt-campus.jpg
-    └── rit-kosovo-campus.jpg
+    ├── rit-kosovo-campus.jpg
+    └── ks.jpg
+└── styles/        # Styles of the website in css
+    └── styles.css
 ```
 
 ## Page Structure
