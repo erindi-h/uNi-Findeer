@@ -3,363 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Uni-Finder Kosovo helps students explore and compare Bachelor and Master programs at public and private universities in Kosovo.">
-<link rel="stylesheet" href="./styles/styles.css">
-<title>Uni-Findeer Kosovo | Compare Bachelor &amp; Master Programs</title>
+<title>Find universities in Kosovo | Kosovo University Finder</title>
+<meta name="description" content="Search and compare Bachelor and Master programmes at public and private universities in Kosovo by field, city and type, with links to official sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
+<!-- Swap common-temp.css for the lead's common.css when it arrives -->
+<link rel="stylesheet" href="css/common-temp.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<header id="top">
-  <h1>Uni-Findeer Kosovo</h1>
-  <p>Explore, compare and choose your Bachelor or Master program in Kosovo.</p>
-  <nav>
-    <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="universities.html">Universities</a></li>
-    <li><a href="compare.html">Compare</a></li>
-    <li><a href="contact.html">Advisor</a></li>
-    </ul>
-    <form action="/search" method="get">
-      <label for="q">Quick search:</label>
-      <input type="search" id="q" name="q" placeholder="e.g. Computer Science">
-      <button type="submit">Search</button>
-    </form>
-  </nav>
+<!-- Header: placeholder until the lead's shared header markup arrives -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Uni-Findeer</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="universities.html">Explore</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="contact.html">Advisor</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<hr>
+<main id="main">
 
-<main>
+  <!-- 2. Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-inner">
+        <h1 id="hero-title">Find universities in Kosovo</h1>
+        <p class="hero-text">Compare Bachelor and Master programmes by field, city and type, then check the details on each official website.</p>
+        <form id="hero-search" class="hero-search" novalidate>
+          <label for="q">Search by programme, university or city</label>
+          <div class="search-row">
+            <input type="search" id="q" name="q" placeholder="e.g. Computer Science" autocomplete="off" aria-describedby="q-error">
+            <button type="submit" class="btn btn-gold">Search</button>
+          </div>
+          <p id="q-error" class="form-error" role="alert"></p>
+        </form>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="universities.html">Explore</a>
+          <a class="btn btn-ghost" href="compare.html">Compare</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="about">
-  <h2>About the Platform</h2>
-  <p><strong>Uni-Finder Kosovo</strong> helps high school graduates and Bachelor students compare <em>accredited</em> programs at public and private institutions across Kosovo. See degree levels, duration, tuition and language of instruction side by side. <mark>Always confirm current fees and accreditation status with the institution before applying.</mark></p>
+  <!-- 3. Field chips -->
+  <section class="section" aria-labelledby="fields-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="fields-title">Browse by field</h2>
+        <p>Pick a field to see the universities that offer it.</p>
+      </div>
+      <ul id="field-chips" class="chips"></ul>
+    </div>
+  </section>
 
-  <h3>Key Academic Terms</h3>
-  <dl>
-    <dt>ECTS Credits</dt>
-    <dd>The European Credit Transfer and Accumulation System. One academic year is normally 60 ECTS, so credits make programs comparable across Europe.</dd>
-    <dt>Bachelor (BSc / BA)</dt>
-    <dd>First-cycle degree, usually 3 or 4 years (180&ndash;240 ECTS). BSc is common in sciences and engineering; BA in humanities, business and social sciences.</dd>
-    <dt>Master (MSc / MA)</dt>
-    <dd>Second-cycle degree, usually 1 or 2 years (60&ndash;120 ECTS), requiring a completed Bachelor degree.</dd>
-    <dt>KAA Accreditation</dt>
-    <dd>Approval by the Kosovo Accreditation Agency (KAA), confirming that an institution or program meets national quality standards.</dd>
-  </dl>
-</section>
-
-<hr>
-
-<section id="universities">
-  <h2>Universities Directory</h2>
-
-  <h3>Public Universities</h3>
-  <ul>
-    <li>University of Prishtina "Hasan Prishtina" (Prishtina)
-      <ul>
-        <li>Faculty of Electrical and Computer Engineering (FIEK)</li>
-        <li>Faculty of Mathematics and Natural Sciences (FSHMN)</li>
-        <li><a href="https://www.uni-pr.edu" target="_blank" rel="noopener noreferrer">Official website</a></li>
+  <!-- 4. Category cards -->
+  <section class="section section-alt" aria-labelledby="cat-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="cat-title">Start with a category</h2>
+      </div>
+      <ul class="grid">
+        <li><a class="card card-link" href="universities.html?type=public"><h3>Public</h3><p>State universities such as the University of Prishtina.</p></a></li>
+        <li><a class="card card-link" href="universities.html?type=private"><h3>Private</h3><p>Private colleges and institutions, from UBT to RIT Kosovo.</p></a></li>
+        <li><a class="card card-link" href="universities.html?field=Computing"><h3>Computing</h3><p>Computer science, software engineering and related programmes.</p></a></li>
+        <li><a class="card card-link" href="universities.html?field=Business"><h3>Business</h3><p>Economics, management and finance programmes.</p></a></li>
       </ul>
-    </li>
-    <li>University "Ukshin Hoti" Prizren (Prizren)
-      <ul>
-        <li><a href="https://uni-prizren.com" target="_blank" rel="noopener noreferrer">Official website</a></li>
-      </ul>
-    </li>
-    <li>University "Kadri Zeka" Gjilan (Gjilan)
-      <ul>
-        <li><a href="https://uni-gjilan.net" target="_blank" rel="noopener noreferrer">Official website</a></li>
-      </ul>
-    </li>
-  </ul>
+    </div>
+  </section>
 
-  <h3>Private Colleges</h3>
-  <ul>
-    <li>UBT &ndash; Higher Education Institution (Prishtina)
-      <ul><li><a href="https://www.ubt-uni.net" target="_blank" rel="noopener noreferrer">Official website</a></li></ul>
-    </li>
-    <li>AAB College (Prishtina)
-      <ul><li><a href="https://aab-edu.net" target="_blank" rel="noopener noreferrer">Official website</a></li></ul>
-    </li>
-    <li>RIT Kosovo (Prishtina)
-      <ul><li><a href="https://www.rit.edu/kosovo" target="_blank" rel="noopener noreferrer">Official website</a></li></ul>
-    </li>
-  </ul>
+  <!-- 5. How it works -->
+  <section class="section" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-title">How it works</h2>
+        <p>Five steps from a first search to your application.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Search</h3><p>Look up a field, a city or a university name.</p></li>
+        <li><h3>Filter</h3><p>Narrow the list by degree level, city and type.</p></li>
+        <li><h3>Compare</h3><p>Put programmes side by side: duration, ECTS and language.</p></li>
+        <li><h3>Check</h3><p>Confirm accreditation on the KAA list and fees on the official site.</p></li>
+        <li><h3>Apply</h3><p>Follow the university's own admission process and dates.</p></li>
+      </ol>
+    </div>
+  </section>
 
-  <h3>Featured Campuses</h3>
-  <figure>
-    <img src="images/university-of-prishtina.jpg" alt="Main building of the University of Prishtina" width="300" height="180">
-    <figcaption>University of Prishtina: Kosovo's largest public university.</figcaption>
-  </figure>
-  <figure>
-    <img src="images/ubt-campus.jpg" alt="UBT campus in Prishtina" width="300" height="180">
-    <figcaption>UBT campus: a private institution focused on technology and business.</figcaption>
-  </figure>
-  <figure>
-    <img src="images/rit-kosovo-campus.jpg" alt="RIT Kosovo campus in Prishtina" width="300" height="180">
-    <figcaption>RIT Kosovo: US-style education with a 4-year Bachelor structure.</figcaption>
-  </figure>
-</section>
+  <!-- 6. Stats (counted from data) -->
+  <section class="stats" aria-labelledby="stats-title">
+    <div class="container">
+      <h2 id="stats-title" class="sr-only">The finder in numbers</h2>
+      <dl>
+        <div><dt>Universities</dt><dd data-stat="universities">0</dd></div>
+        <div><dt>Programmes</dt><dd data-stat="programmes">0</dd></div>
+        <div><dt>Cities</dt><dd data-stat="cities">0</dd></div>
+      </dl>
+    </div>
+  </section>
 
-<hr>
+  <!-- 7. Featured universities -->
+  <section class="section" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="featured-title">Featured universities</h2>
+        <p>A first look at institutions in the finder.</p>
+      </div>
+      <ul id="featured" class="grid"></ul>
+    </div>
+  </section>
 
-<section id="comparison">
-  <h2>Program Comparison</h2>
-  <table border="1">
-    <caption>Sample comparison of Bachelor and Master programs (figures are indicative; verify with each institution)</caption>
-    <thead>
-      <tr>
-        <th scope="col">University &amp; Type</th>
-        <th scope="col">City</th>
-        <th scope="col">Program Name</th>
-        <th scope="col">Degree Level (Bachelor / Master)</th>
-        <th scope="col">Duration &amp; ECTS</th>
-        <th scope="col">Annual Tuition (&euro;)</th>
-        <th scope="col">Language</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row" rowspan="4">University of Prishtina (Public)</th>
-        <td rowspan="4">Prishtina</td>
-        <td>Computer Science and Engineering</td>
-        <td>Bachelor</td>
-        <td>3 years / 180 ECTS</td>
-        <td>0 (Free)</td>
-        <td>Albanian</td>
-      </tr>
-      <tr>
-        <td>Software Engineering</td>
-        <td>Master</td>
-        <td>2 years / 120 ECTS</td>
-        <td>0 (Free)</td>
-        <td>Albanian</td>
-      </tr>
-      <tr>
-        <td>Law</td>
-        <td>Bachelor</td>
-        <td>4 years / 240 ECTS</td>
-        <td>0 (Free)</td>
-        <td>Albanian</td>
-      </tr>
-      <tr>
-        <td>Architecture</td>
-        <td>Master</td>
-        <td>2 years / 120 ECTS</td>
-        <td>0 (Free)</td>
-        <td>Albanian</td>
-      </tr>
-      <tr>
-        <th scope="row" rowspan="3">UBT (Private)</th>
-        <td rowspan="3">Prishtina</td>
-        <td>Computer Science and Engineering</td>
-        <td>Bachelor</td>
-        <td>3 years / 180 ECTS</td>
-        <td>~1,200</td>
-        <td>Albanian / English</td>
-      </tr>
-      <tr>
-        <td>Software Engineering</td>
-        <td>Master</td>
-        <td>2 years / 120 ECTS</td>
-        <td>~1,500</td>
-        <td>Albanian / English</td>
-      </tr>
-      <tr>
-        <td>Architecture</td>
-        <td>Bachelor</td>
-        <td>3 years / 180 ECTS</td>
-        <td>~1,400</td>
-        <td>Albanian / English</td>
-      </tr>
-      <tr>
-        <th scope="row" rowspan="3">AAB College (Private)</th>
-        <td rowspan="3">Prishtina</td>
-        <td>Economics</td>
-        <td>Bachelor</td>
-        <td>3 years / 180 ECTS</td>
-        <td>~1,000</td>
-        <td>Albanian</td>
-      </tr>
-      <tr>
-        <td>Economics</td>
-        <td>Master</td>
-        <td>2 years / 120 ECTS</td>
-        <td>~1,300</td>
-        <td>Albanian / English</td>
-      </tr>
-      <tr>
-        <td>Law</td>
-        <td>Bachelor</td>
-        <td>4 years / 240 ECTS</td>
-        <td>~1,400</td>
-        <td>Albanian</td>
-      </tr>
-      <tr>
-        <th scope="row">RIT Kosovo (Private)</th>
-        <td>Prishtina</td>
-        <td>Computer Science</td>
-        <td>Bachelor</td>
-        <td>4 years / 240 ECTS</td>
-        <td>~6,500</td>
-        <td>English</td>
-      </tr>
-    </tbody>
-    <tfoot>
-      <tr>
-        <th scope="row" colspan="7">Total programs compared: 11 (7 Bachelor and 4 Master across 4 institutions)</th>
-      </tr>
-    </tfoot>
-  </table>
-</section>
+  <!-- 8. FAQ -->
+  <section class="section section-alt" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">Common questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is this an official university website?</summary>
+          <p>No. It is a student project. Always confirm fees, deadlines and accreditation with the institution before you apply.</p>
+        </details>
+        <details>
+          <summary>What does ECTS mean?</summary>
+          <p>ECTS is the European credit system. One academic year is normally 60 credits, so a 3-year Bachelor is 180 ECTS.</p>
+        </details>
+        <details>
+          <summary>Where does the information come from?</summary>
+          <p>Each record links to the institution's official website and is checked against the KAA accredited list.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
-<hr>
-
-<section id="guide">
-  <h2>How to Choose and Apply</h2>
-  <ol>
-    <li><strong>Matura exam:</strong> Complete the Matura exam; most institutions use the result in admission ranking.</li>
-    <li><strong>Accreditation check:</strong> Confirm the institution and program are accredited by the KAA.</li>
-    <li><strong>Tuition comparison:</strong> Compare annual fees, extra costs and available scholarships.</li>
-    <li><strong>Document preparation:</strong> Gather your diploma, transcripts, ID, photos and any required certificates.</li>
-    <li><strong>Application:</strong> Apply within the official admission period and monitor ranking results.</li>
-  </ol>
-
-  <h3>Sample Admission Score Formula</h3>
-  <p>An illustrative weighted calculation (actual weights differ per institution):</p>
-<pre><code>admission_score = (0.40 * matura_score)
-                + (0.40 * high_school_gpa_percent)
-                + (0.20 * entrance_exam_score)
-
-weighted_gpa = sum(grade_i * ects_i) / sum(ects_i)
-
-Example:
-  Matura = 80, GPA = 90% (4.5/5), Entrance = 70
-  admission_score = 32.0 + 36.0 + 14.0 = 82.0</code></pre>
-</section>
-
-<hr>
-
-<section id="advisor">
-  <h2>Program Filter &amp; Inquiry Form</h2>
-  <form action="/submit-inquiry" method="post">
-
-    <fieldset>
-      <legend>Student Details</legend>
-      <p>
-        <label for="fullname">Full Name:</label>
-        <input type="text" id="fullname" name="fullname" required>
-      </p>
-      <p>
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-      </p>
-      <p>
-        <label for="phone">Phone:</label>
-        <input type="tel" id="phone" name="phone">
-      </p>
-      <p>Current Education:</p>
-      <p>
-        <input type="radio" id="edu-hs" name="education" value="high-school" checked>
-        <label for="edu-hs">High School Graduate</label>
-        <input type="radio" id="edu-ba" name="education" value="bachelor">
-        <label for="edu-ba">Bachelor Graduate</label>
-      </p>
-    </fieldset>
-
-    <fieldset>
-      <legend>Study Preferences</legend>
-      <p>
-        <label for="degree">Target Degree:</label>
-        <select id="degree" name="degree">
-          <option value="bachelor">Bachelor</option>
-          <option value="master">Master</option>
-        </select>
-      </p>
-      <p>
-        <label for="city">Preferred City:</label>
-        <select id="city" name="city">
-          <option value="prishtina">Prishtina</option>
-          <option value="prizren">Prizren</option>
-          <option value="peja">Peja</option>
-          <option value="gjilan">Gjilan</option>
-          <option value="mitrovica">Mitrovica</option>
-        </select>
-      </p>
-      <p>Fields of Interest:</p>
-      <p>
-        <input type="checkbox" id="f-it" name="fields" value="it-engineering">
-        <label for="f-it">IT/Engineering</label>
-        <input type="checkbox" id="f-bus" name="fields" value="business">
-        <label for="f-bus">Business</label>
-        <input type="checkbox" id="f-law" name="fields" value="law">
-        <label for="f-law">Law</label>
-        <input type="checkbox" id="f-med" name="fields" value="medicine">
-        <label for="f-med">Medicine</label>
-        <input type="checkbox" id="f-arts" name="fields" value="arts">
-        <label for="f-arts">Arts</label>
-      </p>
-      <p>
-        <label for="budget">Max Budget (&euro; per year):</label>
-        <input type="number" id="budget" name="budget" min="0" step="50">
-      </p>
-    </fieldset>
-
-    <fieldset>
-      <legend>Additional Questions</legend>
-      <p>
-        <label for="message">Your questions:</label><br>
-        <textarea id="message" name="message" rows="4" cols="40"></textarea>
-      </p>
-      <p>
-        <button type="submit">Send Inquiry</button>
-        <button type="reset">Reset</button>
-      </p>
-    </fieldset>
-
-  </form>
-</section>
+  <!-- Final CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title">Ready to find your programme?</h2>
+      <p>Browse every university or compare programmes side by side.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="universities.html">Explore universities</a>
+        <a class="btn btn-ghost" href="compare.html">Compare programmes</a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<hr>
-
-<aside>
-  <h2>Quick Info</h2>
-
-  <h3>Admission Deadlines</h3>
-  <ul>
-    <li><strong>July term:</strong> applications typically open in June&ndash;July.</li>
-    <li><strong>September term:</strong> second round, if places remain.</li>
-  </ul>
-  <p><em>Deadlines vary by institution; check each official website.</em></p>
-
-  <h3>Scholarship Tips</h3>
-  <ul>
-    <li>Strong Matura and GPA results often qualify for merit discounts.</li>
-    <li>Ask private colleges about early-enrollment or sibling discounts.</li>
-    <li>Check municipal and international scholarship programs.</li>
-  </ul>
-
-  <h3>Quick Links</h3>
-  <ul>
-    <li><a href="#universities">Universities</a></li>
-    <li><a href="#comparison">Comparison table</a></li>
-    <li><a href="#advisor">Ask an advisor</a></li>
-  </ul>
-</aside>
-
-<hr>
-
-<footer>
-  <p>
-    Email: <a href="mailto:info@unifinder-kosovo.example">info@unifinder-kosovo.example</a><br>
-    Phone: <a href="tel:+38300000000">+383 00 000 000</a>
-  </p>
-  <p><a href="#top">Back to Top</a></p>
-  <p><small>&copy; 2026 Uni-Finder Kosovo</small></p>
+<!-- Footer: placeholder until the lead's shared footer markup arrives -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">Uni-Findeer</p>
+        <p>Compare Bachelor and Master programmes at universities in Kosovo.</p>
+      </div>
+      <nav aria-label="Explore">
+        <p class="footer-title">Explore</p>
+        <ul>
+          <li><a href="universities.html">All universities</a></li>
+          <li><a href="universities.html?type=public">Public</a></li>
+          <li><a href="universities.html?type=private">Private</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Fields">
+        <p class="footer-title">Fields</p>
+        <ul>
+          <li><a href="universities.html?field=Computing">Computing</a></li>
+          <li><a href="universities.html?field=Business">Business</a></li>
+          <li><a href="universities.html?field=Law">Law</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <p class="footer-title">More</p>
+        <ul>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="contact.html">Advisor</a></li>
+          <li><a href="#main">Back to content</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Uni-Findeer</p>
+  </div>
 </footer>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

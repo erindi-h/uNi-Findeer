@@ -1,0 +1,37 @@
+/* TEMPORARY stand-in for css/common.css (owned by the lead).
+   Swap the <link> in index.html for common.css once it arrives and map
+   any variable names that differ. home.css uses ONLY these variables. */
+:root {
+  --bg-page: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-soft: #f8fafc;
+  --primary-dark: #0f172a;
+  --primary-blue: #1e3a8a;
+  --accent-indigo: #3b82f6;
+  --accent-gold: #f59e0b;
+  --gold-light: #fde68a;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #cbd5e1;
+  --border-light: #e2e8f0;
+  --border-on-dark: #334155;
+  --overlay: rgba(255, 255, 255, 0.12);
+  --error-on-dark: #fca5a5;
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+}
+
+img { max-width: 100%; display: block; }
