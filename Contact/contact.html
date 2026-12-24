@@ -3,9 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Contact | UniFinder</title>
+<link rel="stylesheet" href="../css/common-temp.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/contact.css">
+
+
 </head>
 <body>
-    
+    <header class="site-header">
+    <div class="container">
+        <a href="../index.html" class="brand">UniFinder</a>
+
+        <nav class="site-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+    <li><a href="../universities/universities.html">Universities</a></li>
+    <li><a href="../compare/compare.html">Compare</a></li>
+    <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+    <main>
+        <section class="contact-intro">
+            <h1>Contact Us</h1>
+            <p>
+                Have a question about universities in Kosovo?
+                Send us a message and we will be happy to help.
+            </p>
+
+        </section>
+
+        <section class="contact-container">
+            <form id="contactForm" novalidate>
+                <fieldset>
+                    <legend>Send us a message</legend>
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" required
+                    aria-describedby="nameError">
+                    <small id="nameError" class="error"></small>
+
+                    
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" required
+                    aria-describedby="emailError">
+                    <small id="emailError" class="error"></small>
+
+                    <label for="topic">Topic</label>
+                    <select id="topic" name="topic" required
+                    aria-describedby="topicError">
+                        <option value="">Choose a topic</option>
+                        <option value="question">Question</option>
+                        <option value="correction">Correction</option>
+                        <option value="suggestion">Suggestion</option>
+                    </select> <small id="topicError" class="error"></small>
+                    <label for="university">University</label>
+                    <select id="university" name="university" required
+                    aria-describedby="universityError">
+                        <option value="">Choose a university</option>
+                    </select> <small id="universityError" class="error"></small>
+
+                    <label for="sourceUrl">Source link (for corrections)</label>
+                    <input type="url" id="sourceUrl" name="sourceUrl"
+                    placeholder="https://example.com"
+                    aria-describedby="sourceUrlError">
+                    <small id="sourceUrlError" class="error"></small>
+
+                    <label for="preferredDate">Preferred date</label>
+                    <input type="date" id="preferredDate" name="preferredDate"
+                    aria-describedby="dateError">
+                    <small id="dateError" class="error"></small>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" minlength="20" maxlength="500"
+                    required aria-describedby="messageError charCounter"></textarea>
+                    <small id="messageError" class="error"></small>
+                    <p id="charCounter">0 / 500 characters</p>
+
+                    <label>
+                        <input type="checkbox" id="consent" name="consent" required
+                        aria-describedby="consentError">
+                        I agree to the terms.
+                    </label>
+                    <small id="consentError" class="error"></small>
+                    <button type="submit">Send Message</button>
+                    <button type="reset">Reset</button>
+
+                    <p id="formMessage"></p>
+                </fieldset>
+            </form> 
+
+            <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <button type="button" class="faq-question" aria-expanded="false">
+            How can I compare universities?
+        </button>
+        <div class="faq-answer">
+            <p>Go to the Compare page and select the universities you want to compare.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button type="button" class="faq-question" aria-expanded="false">
+            Are the university details official?
+        </button>
+        <div class="faq-answer">
+            <p>University details should be checked through official university websites.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button type="button" class="faq-question" aria-expanded="false">
+            How can I report incorrect information?
+        </button>
+        <div class="faq-answer">
+            <p>Use the Contact form and select Correction as the topic.</p>
+        </div>
+    </div>
+</section>
+        </section>
+        <section class="university-contacts">
+    <h2>Official University Websites</h2>
+    <p>Visit the official websites for more information.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>University</th>
+                    <th>City</th>
+                    <th>Official Website</th>
+                </tr>
+            </thead>
+
+            <tbody id="universityContacts">
+            </tbody>
+        </table>
+    </div>
+</section>
+    </main>
+    <footer>
+        <p>&copy; 2026 UniFinder. All rights reserved.</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/universities-data.js"></script>
+    <script src="../js/contact.js"></script>
 </body>
 </html>
