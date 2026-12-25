@@ -1,10 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore universities | Kosovo University Finder</title>
+  <meta name="description" content="Search and filter universities in Kosovo by city, type, field, level and tuition.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230f172a'/%3E%3Ctext%20x='16'%20y='23'%20font-size='19'%20font-family='Arial'%20font-weight='bold'%20fill='%23f59e0b'%20text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/explore.css">
 </head>
 <body>
-    
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../index.html">Uni-Findeer</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="universities.html" aria-current="page">Explore</a></li>
+        <li><a href="../Compare/compare.html">Compare</a></li>
+        <li><a href="../Contact/contact.html">Contact</a></li>
+        <li><a href="../react-demo/index.html">React version</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <h1 id="page-title">Explore universities</h1>
+      <p>Search and filter universities in Kosovo by city, type, field, level and tuition.</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="explore">
+      <aside aria-label="Filters">
+        <button type="button" id="filter-toggle" class="btn btn-outline" aria-expanded="false" aria-controls="filter-panel">Filters</button>
+        <div id="filter-panel">
+          <form id="filters" novalidate>
+            <label for="q">Search</label>
+            <input type="search" id="q" name="q" autocomplete="off" placeholder="Name, programme or city">
+            <label for="city">City</label>
+            <select id="city" name="city"><option value="">All cities</option></select>
+            <label for="type">Type</label>
+            <select id="type" name="type">
+              <option value="">All types</option>
+              <option value="public">Public</option>
+              <option value="private">Private</option>
+            </select>
+            <label for="field">Field</label>
+            <select id="field" name="field"><option value="">All fields</option></select>
+            <label for="level">Level</label>
+            <select id="level" name="level"><option value="">All levels</option></select>
+            <label for="maxTuition">Maximum tuition per year (€)</label>
+            <input type="text" inputmode="numeric" id="maxTuition" name="maxTuition" placeholder="e.g. 3000" aria-describedby="tuition-error">
+            <p id="tuition-error" class="field-error" role="alert"></p>
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="name">Name</option>
+              <option value="city">City</option>
+              <option value="tuition">Lowest tuition</option>
+            </select>
+            <button type="button" id="clear" class="btn btn-outline">Clear filters</button>
+          </form>
+        </div>
+      </aside>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title" class="sr-only">Results</h2>
+        <p id="count" aria-live="polite"></p>
+        <p id="tuition-note" hidden>Universities with unpublished tuition are excluded. Fees are not included.</p>
+        <div id="compare-bar">
+          <p id="compare-status" aria-live="polite"></p>
+          <button type="button" id="compare-go" class="btn btn-gold btn-sm">Compare selected</button>
+        </div>
+        <div id="results" class="results"></div>
+        <nav id="pagination" class="pagination" aria-label="Result pages"></nav>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">Uni-Findeer</p>
+        <p>Compare Bachelor and Master programmes at universities in Kosovo.</p>
+      </div>
+      <nav aria-label="Explore">
+        <p class="footer-title">Explore</p>
+        <ul>
+          <li><a href="../Universities/universities.html">All universities</a></li>
+          <li><a href="../Universities/universities.html?type=public">Public</a></li>
+          <li><a href="../Universities/universities.html?type=private">Private</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Fields">
+        <p class="footer-title">Fields</p>
+        <ul>
+          <li><a href="../Universities/universities.html?field=Computing">Computing</a></li>
+          <li><a href="../Universities/universities.html?field=Business">Business</a></li>
+          <li><a href="../Universities/universities.html?field=Law">Law</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <p class="footer-title">More</p>
+        <ul>
+          <li><a href="../Compare/compare.html">Compare</a></li>
+          <li><a href="../Contact/contact.html">Contact</a></li>
+          <li><a href="#main">Back to content</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Uni-Findeer. A student project: always confirm details with the university.</p>
+  </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../js/universities-data.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/explore.js"></script>
 </body>
+</html>

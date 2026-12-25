@@ -1,0 +1,69 @@
+/* explore.css — Explore page only. Shared parts (header, footer, buttons, form controls, cards) live in css/common.css. */
+
+.explore { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 2rem; align-items: start; }
+
+/* ---------- Filters ---------- */
+#filters { padding: 1.25rem; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+#filters label { display: block; margin: 1rem 0 0.3rem; font-size: 0.92rem; font-weight: 700; }
+#filters label:first-child { margin-top: 0; }
+#filters input[aria-invalid="true"] { border-color: var(--error); }
+.field-error { margin-top: 0.3rem; color: var(--error); font-size: 0.88rem; font-weight: 600; }
+#clear { width: 100%; margin-top: 1.25rem; }
+
+#filter-toggle { display: none; }
+#filter-toggle::after { content: ""; width: 0.5rem; height: 0.5rem; margin-top: -0.2rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s ease; }
+#filter-toggle[aria-expanded="true"]::after { margin-top: 0.2rem; transform: rotate(-135deg); }
+
+/* ---------- Results header + compare bar ---------- */
+#count { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
+#tuition-note { margin-top: 0.25rem; color: var(--text-muted); font-size: 0.9rem; }
+
+/* stays under the sticky site header while you scroll, so "Compare selected" is always reachable */
+#compare-bar { position: sticky; top: calc(var(--header-h) + 0.75rem); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin: 0.9rem 0 1.25rem; padding: 0.7rem 0.9rem 0.7rem 1.1rem; border: 1px solid #f3dfa0; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--bg-card), var(--gold-light)); box-shadow: var(--shadow-sm); }
+#compare-status { font-weight: 600; }
+
+/* ---------- Result cards ---------- */
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
+.results .card { animation: appear 0.35s ease both; }
+
+.uni-facts { display: grid; margin-top: 0.15rem; font-size: 0.9rem; }
+.uni-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--border-light); }
+.uni-facts dt { color: var(--text-muted); }
+.uni-facts dd { font-weight: 700; text-align: right; color: var(--text-main); }
+.uni-facts dd.is-unknown { font-weight: 500; }
+
+.uni-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--border-light); }
+.uni-note { color: var(--text-muted); font-size: 0.92rem; }
+.compare-check { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-weight: 600; cursor: pointer; }
+
+.empty-state { grid-column: 1 / -1; padding: 2rem 1.5rem; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-muted); text-align: center; }
+
+/* ---------- Pagination ---------- */
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.75rem; }
+.pagination button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); color: var(--primary-blue); font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+.pagination button:hover { transform: translateY(-2px); background: var(--bg-soft); }
+.pagination [aria-current="page"] { border-color: var(--primary-blue); background: var(--primary-blue); color: var(--text-on-dark); }
+
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tablet and phone: filters fold behind the "Filters" button ---------- */
+@media (max-width: 899px) {
+  .explore { grid-template-columns: 1fr; gap: 1.25rem; }
+  #filter-toggle { display: inline-flex; width: 100%; }
+  #filter-panel { display: none; margin-top: 0.75rem; }
+}
+@media (min-width: 900px) { #filter-panel { display: block !important; } }   /* beats the inline style jQuery slideToggle leaves behind */
+
+@media (max-width: 599px) {
+  #compare-bar { padding: 0.6rem 0.7rem 0.6rem 0.9rem; font-size: 0.92rem; }
+  .uni-body { padding: 1.1rem 1.1rem 1.25rem; }
+}
+
+/* phone held sideways: a sticky bar would take a third of the screen, so let it scroll away */
+@media (max-height: 520px) {
+  #compare-bar { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination button:hover { transform: none; }
+}
