@@ -345,18 +345,20 @@ const universitiesData = [
         website: "https://www.ubt-uni.net", sourceUrl: "https://www.ubt-uni.net", checkedOn: null
       },
       rit,
-      fromDetailed("universum", { description: "Private college in Lipjan offering Bachelor and Master study." }),
+      fromDetailed("universum", { description: "Private college in Lipjan offering Bachelor and Master study.",
+        image: "images/universum-campus.jpg"
+      }),
       {
-        id: "aab", name: "AAB College", city: "Fushë Kosovë", type: "private",
+        id: "aab", name: "AAB College", city: "Fushë Kosovë", type: "private", image: "images/Kolegji AAB.jpg",
         programmes: [p("Economics", "Business", "Bachelor"), p("Law", "Law", "Bachelor")],
         website: "https://aab-edu.net", sourceUrl: "https://aab-edu.net", checkedOn: null
       },
       {
-        id: "uni-prizren", name: "University \"Ukshin Hoti\" Prizren", city: "Prizren", type: "public",
+        id: "uni-prizren", name: "University \"Ukshin Hoti\" Prizren", city: "Prizren", type: "public", image: "images/University Ukshin Hoti Prizren.jpg",
         programmes: [], website: "https://uni-prizren.com", sourceUrl: "https://uni-prizren.com", checkedOn: null
       },
       {
-        id: "uas-ferizaj", name: "University of Applied Sciences in Ferizaj", city: "Ferizaj", type: "public",
+        id: "uas-ferizaj", name: "University of Applied Sciences in Ferizaj", city: "Ferizaj", type: "public", image: "images/University of Applied Sciences in Ferizaj.jpg",
         programmes: ferizaj, website: null, sourceUrl: null, checkedOn: "2026-12-16"
       }
     ].filter(Boolean)

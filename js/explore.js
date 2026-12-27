@@ -3,7 +3,7 @@ $(function () {
   const U = window.KUUtils;
   const all = KU.universities;
   const PER_PAGE = 6;
-  const DETAILS_PAGE = null; // set to "../university.html" once Member 3's page is merged
+  const DETAILS_PAGE = "../university.html";
   const $form = $("#filters");
   const params = new URLSearchParams(location.search);
   const state = Object.assign({}, U.emptyFilters);
