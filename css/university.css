@@ -1,0 +1,418 @@
+/* ==========================================================================
+   university.css — styles for university.html only.
+   Load after css/common.css. Uses only variables defined in css/common.css.
+   ========================================================================== */
+
+/* ---------- Breadcrumb & Hero additions ---------- */
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.92rem;
+  color: var(--text-on-dark-muted);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  color: var(--text-on-dark-muted);
+}
+
+.breadcrumb a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--text-on-dark);
+  font-weight: 600;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  color: var(--text-on-dark-muted);
+}
+
+.page-hero .btn-row {
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Sections ---------- */
+.uni-section {
+  margin-top: 3rem;
+}
+
+.uni-section h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 1.15rem;
+}
+
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-head-row h2 {
+  margin: 0;
+}
+
+/* ---------- Overview (image + quick facts) ---------- */
+.uni-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.uni-media-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.uni-media-card .uni-media {
+  height: 100%;
+  min-height: 240px;
+}
+
+.uni-facts-card {
+  padding: 1.5rem;
+}
+
+.uni-facts-card h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 1rem;
+}
+
+.facts-list {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.facts-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.facts-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.facts-list dt {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.facts-list dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-align: right;
+}
+
+/* ---------- About panel ---------- */
+.about-panel {
+  padding: 1.5rem;
+}
+
+.about-panel p {
+  margin: 0;
+  color: var(--text-main);
+  max-width: 72ch;
+}
+
+.about-panel:hover,
+.uni-media-card:hover,
+.uni-facts-card:hover,
+.table-wrap:hover,
+.sources-card:hover,
+.empty-state:hover,
+.not-found-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Programme filters & search ---------- */
+.programme-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.level-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+  transform: translateY(-1px);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: var(--text-on-dark);
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.search-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.programme-summary {
+  margin: 0 0 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  padding: 1.5rem;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ---------- Programmes table ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.programmes-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.programmes-table caption {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 800;
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.programmes-table th,
+.programmes-table td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.programmes-table thead th {
+  background: var(--bg-soft);
+  color: var(--primary-dark);
+  font-size: 0.88rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.programmes-table tbody tr:nth-child(even) {
+  background: var(--bg-soft);
+}
+
+.programmes-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Status badges (always text + symbol, never colour alone) ---------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  font-size: 0.83rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-open {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.status-soon {
+  background: var(--gold-light);
+  color: var(--primary-dark);
+  border-color: var(--accent-gold);
+}
+
+.status-closed {
+  background: var(--bg-card);
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.status-unknown {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  border-color: var(--border-strong);
+}
+
+/* ---------- Admissions cards (uses .grid from common.css: 3 -> 2 -> 1) ---------- */
+.admissions-grid {
+  padding: 0;
+  margin: 0;
+}
+
+.info-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.info-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.info-card p {
+  margin: 0;
+}
+
+.info-highlight {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+.info-note {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.card-action {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ---------- Sources ---------- */
+.sources-card {
+  padding: 1.5rem;
+}
+
+.sources-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sources-list li {
+  overflow-wrap: break-word;
+}
+
+.checked-on {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- Not found ---------- */
+.not-found-card {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.not-found-card h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.not-found-card p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--text-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .uni-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .search-field {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .page-hero .btn-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .not-found-card {
+    padding: 1.75rem 1.25rem;
+  }
+}

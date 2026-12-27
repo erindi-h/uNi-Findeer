@@ -21,35 +21,45 @@ $(document).ready(function () {
             })
         );
     });
-    // Load detailed university contacts table
-universitiesData.forEach(function (university) {
-    $("#universityContacts").append(`
-        <tr>
-            <td>${university.name}</td>
-            <td>${university.city}</td>
-            <td>
-                <a href="${university.contact.website}" target="_blank" rel="noopener noreferrer">
-                    Official Website
-                </a>
-            </td>
-        </tr>
-    `);
-});
+    // Official websites table: every university in the finder (same list as the dropdown above)
+    KU.universities.forEach(function (university) {
+        const row = $("<tr>");
+        // On phones the City column is hidden and the city is shown under the name instead (see contact.css)
+        row.append($("<td>").text(university.name).append($("<span>", { "class": "uni-city", text: university.city })));
+        row.append($("<td>", { "class": "col-city" }).text(university.city));
+
+        const cell = $("<td>");
+        if (university.website) {
+            // show the address (e.g. rit.edu/kosovo) so the link says where it goes
+            const shown = university.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+            cell.append(
+                $("<a>", { href: university.website, target: "_blank", rel: "noopener noreferrer" })
+                    .text(shown)
+                    .append($("<span>", { "class": "sr-only", text: " (official website of " + university.name + ", opens in a new tab)" }))
+            );
+        } else {
+            cell.append($("<span>", { "class": "is-unknown", text: "Not published" }));
+        }
+        row.append(cell);
+        $("#universityContacts").append(row);
+    });
 
     // Character counter
     $("#message").on("input", function () {
         const count = $(this).val().length;
         $("#charCounter").text(count + " / 500 characters");
     });
-    // Reset form
-form.on("reset", function () {
-    setTimeout(function () {
-        $("#charCounter").text("0 / 500 characters");
-        form.find("[aria-invalid]").attr("aria-invalid", "false");
-        $(".error").text("");
-        $("#formMessage").text("");
-    }, 0);
-});
+    // Reset form (the Reset button, or the automatic reset after a successful send)
+    let keepMessage = false;   // true only while a successful send is resetting the form
+    form.on("reset", function () {
+        setTimeout(function () {
+            $("#charCounter").text("0 / 500 characters");
+            form.find("[aria-invalid]").attr("aria-invalid", "false");
+            $(".error").text("");
+            if (!keepMessage) $("#formMessage").text("");   // clearing it here is what used to erase the success message
+            keepMessage = false;
+        }, 0);
+    });
 
     // Show error
     function showError(field, message) {
@@ -123,7 +133,7 @@ form.on("reset", function () {
     const topic = $("#topic").val();
     const url = $("#sourceUrl").val().trim();
 
-    if (topic === "correction") {
+    if (topic === "correction" || url !== "") {
         try {
             const validUrl = new URL(url);
 
@@ -140,10 +150,17 @@ form.on("reset", function () {
     return true;
 }
 
+    // Today as YYYY-MM-DD in the visitor's own time zone
+    function todayLocal() {
+        const now = new Date();
+        return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    }
+    $("#preferredDate").attr("min", todayLocal());
+
     // Validate date
     function validateDate() {
         const date = $("#preferredDate").val();
-        const today = new Date().toISOString().split("T")[0];
+        const today = todayLocal();
 
         if (date !== "" && date < today) {
             showError($("#preferredDate"), "Date cannot be in the past.");
@@ -180,6 +197,30 @@ form.on("reset", function () {
         return true;
     }
 
+    // Live validation: a field is checked when the visitor leaves it. Once it shows an error it is
+    // re-checked on every change, so the message disappears as soon as the problem is fixed.
+    const liveRules = {
+        "#name": validateName,
+        "#email": validateEmail,
+        "#topic": validateTopic,
+        "#university": validateUniversity,
+        "#sourceUrl": validateSourceUrl,
+        "#preferredDate": validateDate,
+        "#message": validateMessage,
+        "#consent": validateConsent
+    };
+    $.each(liveRules, function (selector, validate) {
+        const field = $(selector);
+        field.on("blur", validate);
+        field.on("input change", function () {
+            if (field.attr("aria-invalid") === "true") validate();
+        });
+    });
+    // The source-link rule depends on the topic ("correction" makes the link required)
+    $("#topic").on("change", function () {
+        if ($("#sourceUrl").attr("aria-invalid") === "true") validateSourceUrl();
+    });
+
     // Submit form
     form.on("submit", function (event) {
         event.preventDefault();
@@ -208,14 +249,14 @@ const isValid = validations.every(Boolean);
         $("#formMessage").text("");
 
         setTimeout(function () {
-            $("#formMessage").text(
-                "Your message has been submitted successfully! (Demo only — no data was sent or stored.)"
-            );
-
+            keepMessage = true;
             form[0].reset();
             $("#charCounter").text("0 / 500 characters");
             form.find("[aria-invalid]").attr("aria-invalid", "false");
             $(".error").text("");
+            $("#formMessage").text(
+                "Your message has been submitted successfully! (Demo only — no data was sent or stored.)"
+            );
 
             submitButton.prop("disabled", false).text("Send Message");
         }, 1000);

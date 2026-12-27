@@ -1,0 +1,40 @@
+/* compare.css — Compare page only. Shared parts (header, footer, buttons, banner) live in css/common.css. */
+
+#message { margin-bottom: 1rem; font-weight: 600; color: var(--primary-dark); }
+#message:empty { display: none; }
+
+/* The table scrolls sideways inside its card on small screens; the page itself never does. */
+/* position: relative matters: it makes this box the containing block of the absolutely positioned .sr-only text inside the
+   cells, so that text is clipped here instead of widening the whole page */
+.table-wrap { position: relative; overflow-x: auto; margin-bottom: 1.5rem; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.table-wrap:focus-visible { outline-offset: -3px; }
+
+/* compare.js sets --cols (1 to 3) so the table keeps a sensible minimum width for the number of universities */
+/* table-layout: fixed = every university column is exactly the same width */
+table { width: 100%; min-width: calc(11rem + var(--cols, 3) * 11rem); table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; }
+caption { padding: 1rem 1.25rem; text-align: left; color: var(--text-muted); font-size: 0.92rem; }
+th, td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border-light); vertical-align: top; overflow-wrap: anywhere; }
+thead th { background: var(--primary-dark); color: var(--text-on-dark); vertical-align: bottom; }
+tbody th { width: 12rem; background: var(--bg-soft); color: var(--primary-dark); font-weight: 700; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background 0.2s ease; }
+tbody tr:hover td { background: var(--bg-soft); }
+td a { font-weight: 600; }
+
+/* first column stays visible while the other columns scroll on a phone */
+thead th:first-child, tbody th { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--border-light); }
+thead th:first-child { width: 12rem; box-shadow: 1px 0 0 var(--border-on-dark); }
+
+thead button { margin-top: 0.6rem; padding: 0.35rem 0.85rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px; background: transparent; color: var(--text-on-dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+thead button:hover { border-color: var(--gold-light); background: var(--gold-light); color: var(--primary-dark); }
+
+.table-note { margin: -0.5rem 0 1.5rem; color: var(--text-muted); font-size: 0.92rem; }
+.swipe-hint { display: none; }
+#comparison[hidden] + .table-note { display: none; }   /* no table, no footnote */
+
+@media (max-width: 767px) {
+  th, td { padding: 0.8rem 0.9rem; }
+  thead th:first-child, tbody th { width: 7.5rem; font-size: 0.9rem; }
+  table { min-width: calc(7.5rem + var(--cols, 3) * 10rem); }
+  .swipe-hint { display: inline; }
+}
