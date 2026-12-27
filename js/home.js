@@ -8,9 +8,8 @@
 
   /* Links are written from this page's folder (the site root), the same way the main menu is. */
   const EXPLORE_PAGE = "Universities/universities.html";
-  /* Set to "university.html" once Member 3's details page is merged; until then a featured card links to the official website.
-     (explore.js has the same switch: "../university.html".) */
-  const DETAILS_PAGE = null;
+  /* Featured cards open the university details page. */
+  const DETAILS_PAGE = "university.html";
 
   /* ---- Field chips ---- */
   function renderChips() {

@@ -55,7 +55,36 @@ window.KUUtils = (function () {
     return matches.sort(sorters[f.sort] || byName);
   }
 
+  /* Letters shown on the placeholder that replaces a missing photo.
+     "UBT Higher Education Institution" -> "UBT", "University of Prishtina ..." -> "UP". */
+  function initials(name) {
+    /* Public universities are named University "First Last" City: use the person's initials ("UH"), not "UU". */
+    const quoted = String(name || "").match(/^University\s+["\u201C]([^"\u201D]+)["\u201D]/);
+    const source = quoted ? quoted[1] : name;
+    const words = String(source || "").replace(/[^A-Za-z\u00C0-\u024F ]/g, " ").split(/\s+/).filter(Boolean);
+    if (!words.length) return "?";
+    if (/^[A-Z]{2,4}$/.test(words[0])) return words[0];
+    const skip = ["of", "the", "in", "and", "for"];
+    return words.filter(w => !skip.includes(w.toLowerCase())).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  }
+
+  const placeholderHtml = name =>
+    '<div class="uni-placeholder" aria-hidden="true">' + esc(initials(name)) + "</div>";
+
+  /* Call once for a container. Any <img data-name="..."> inside it that fails to load
+     (missing file, wrong path) is swapped for the initials placeholder. "error" does not
+     bubble, so it is caught in the capture phase; images added later are covered too. */
+  function fallbackImages(container) {
+    if (!container) return;
+    container.addEventListener("error", function (event) {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement) || !img.dataset.name) return;
+      img.insertAdjacentHTML("afterend", placeholderHtml(img.dataset.name));
+      img.remove();
+    }, true);
+  }
+
   return { emptyFilters, normalize, esc, unique, money, formatDate, lowestTuition,
-    admissionStatus, tuitionError, filterUniversities };
+    admissionStatus, tuitionError, filterUniversities, initials, placeholderHtml, fallbackImages };
 })();
 export default window.KUUtils;
