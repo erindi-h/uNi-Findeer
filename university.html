@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University details | Kosovo University Finder</title>
+  <meta
+    name="description"
+    id="meta-description"
+    content="View programmes, duration, tuition fees, admission status, and official sources for universities in Kosovo."
+  >
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230f172a'/%3E%3Ctext%20x='16'%20y='23'%20font-size='19'%20font-family='Arial'%20font-weight='bold'%20fill='%23f59e0b'%20text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/university.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Uni-Findeer</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="./Universities/universities.html">Explore</a></li>
+          <li><a href="./Compare/compare.html">Compare</a></li>
+          <li><a href="./Contact/contact.html">Contact</a></li>
+          <li><a href="react-demo/index.html">React version</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="uni-name">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="./Universities/universities.html">Explore</a></li>
+            <li aria-current="page" id="breadcrumb-current">University details</li>
+          </ol>
+        </nav>
+
+        <h1 id="uni-name">University details</h1>
+
+        <p id="uni-hero-meta" class="hero-meta">
+          <span id="uni-type-badge" class="badge"></span>
+          <span id="uni-city"></span>
+        </p>
+
+        <div id="uni-hero-actions" class="btn-row">
+          <a id="compare-link" class="btn btn-gold" href="./Compare/compare.html">Compare this university</a>
+          <a id="hero-website-link" class="btn btn-ghost" href="#sources">Official sources</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="content" class="page-body">
+      <div class="container">
+        <article class="uni-details">
+
+          <section class="uni-overview" aria-labelledby="overview-title">
+            <h2 id="overview-title" class="sr-only">Institution overview</h2>
+            <div class="card uni-media-card">
+              <div id="uni-media" class="uni-media"></div>
+            </div>
+
+            <div class="card uni-facts-card">
+              <h2>Quick facts</h2>
+              <dl class="facts-list">
+                <div>
+                  <dt>Type</dt>
+                  <dd id="fact-type">—</dd>
+                </div>
+                <div>
+                  <dt>City</dt>
+                  <dd id="fact-city">—</dd>
+                </div>
+                <div>
+                  <dt>Programmes listed</dt>
+                  <dd id="fact-count">0</dd>
+                </div>
+                <div>
+                  <dt>Lowest tuition / year</dt>
+                  <dd id="fact-tuition">—</dd>
+                </div>
+                <div>
+                  <dt>Admission status</dt>
+                  <dd id="fact-status">—</dd>
+                </div>
+                <div>
+                  <dt>Last checked</dt>
+                  <dd id="fact-checked">—</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="about" class="uni-section" aria-labelledby="about-title">
+            <div class="section-head-row">
+              <h2 id="about-title">About</h2>
+              <button
+                type="button"
+                id="toggle-description"
+                class="btn btn-outline btn-sm"
+                aria-expanded="false"
+                aria-controls="uni-description"
+              >
+                Show description
+              </button>
+            </div>
+            <div id="uni-description" class="card about-panel" hidden>
+              <p id="uni-description-text"></p>
+            </div>
+          </section>
+
+          <section id="programmes" class="uni-section" aria-labelledby="programmes-title">
+            <h2 id="programmes-title">Programmes</h2>
+
+            <div class="programme-controls">
+              <div class="level-filters" role="group" aria-label="Filter programmes by level">
+                <button type="button" class="filter-btn" data-level="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-level="bachelor" aria-pressed="false">Bachelor</button>
+                <button type="button" class="filter-btn" data-level="master" aria-pressed="false">Master</button>
+                <button type="button" class="filter-btn" data-level="phd" aria-pressed="false">PhD</button>
+              </div>
+
+              <div class="search-field">
+                <label for="programme-search">Search programmes</label>
+                <input
+                  type="search"
+                  id="programme-search"
+                  name="programme-search"
+                  placeholder="e.g. Computer, Law, Master"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <p id="programme-summary" class="programme-summary" aria-live="polite"></p>
+            <p id="programmes-empty" class="card empty-state" hidden></p>
+
+            <div id="programmes-table-wrap" class="card table-wrap">
+              <table id="programmes-table" class="programmes-table">
+                <caption id="programmes-caption">Study programmes</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Field / Faculty</th>
+                    <th scope="col">Level</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Tuition / year</th>
+                    <th scope="col">Application status</th>
+                  </tr>
+                </thead>
+                <tbody id="programmes-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="admissions" class="uni-section" aria-labelledby="admissions-title">
+            <h2 id="admissions-title">Admissions</h2>
+            <ul class="grid admissions-grid">
+              <li class="card info-card">
+                <h3>Current status</h3>
+                <p id="admissions-status-wrap"></p>
+                <p class="info-note">Dates follow the latest application cycle stored in the project.</p>
+              </li>
+              <li class="card info-card">
+                <h3>Tuition overview</h3>
+                <p id="admissions-tuition" class="info-highlight"></p>
+                <p class="info-note">Always verify official fees before applying. Unpublished fees are shown as "Not published".</p>
+              </li>
+              <li class="card info-card">
+                <h3>Compare side by side</h3>
+                <p class="info-note">Put this institution alongside other universities in Kosovo to compare fields, levels, and tuition.</p>
+                <a id="admissions-compare-link" class="btn btn-gold btn-sm card-action" href="./Compare/compare.html">Add to Compare</a>
+              </li>
+            </ul>
+          </section>
+
+          <section id="sources" class="uni-section" aria-labelledby="sources-title">
+            <h2 id="sources-title">Sources</h2>
+            <div class="card sources-card">
+              <ul id="sources-list" class="sources-list"></ul>
+              <p id="checked-on" class="checked-on"></p>
+            </div>
+          </section>
+
+        </article>
+      </div>
+    </div>
+
+    <section id="not-found" class="page-body" hidden aria-labelledby="not-found-title">
+      <div class="container">
+        <div class="card not-found-card">
+          <h2 id="not-found-title">We could not find that university</h2>
+          <p>The university ID in the web address is missing or does not match any institution in our list.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="./Universities/universities.html">Browse all universities</a>
+            <a class="btn btn-outline" href="index.html">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Uni-Findeer</p>
+          <p>Compare Bachelor and Master programmes at universities in Kosovo.</p>
+        </div>
+        <nav aria-label="Explore">
+          <p class="footer-title">Explore</p>
+          <ul>
+            <li><a href="./Universities/universities.html">All universities</a></li>
+            <li><a href="./Universities/universities.html?type=public">Public</a></li>
+            <li><a href="./Universities/universities.html?type=private">Private</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Fields">
+          <p class="footer-title">Fields</p>
+          <ul>
+            <li><a href="./Universities/universities.html?field=Computing">Computing</a></li>
+            <li><a href="./Universities/universities.html?field=Business">Business</a></li>
+            <li><a href="./Universities/universities.html?field=Law">Law</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="More">
+          <p class="footer-title">More</p>
+          <ul>
+            <li><a href="./Compare/compare.html">Compare</a></li>
+            <li><a href="./Contact/contact.html">Contact</a></li>
+            <li><a href="#main">Back to content</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-bottom">&copy; 2026 Uni-Findeer. A student project: always confirm details with the university.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/universities-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/university.js"></script>
+</body>
+</html>
